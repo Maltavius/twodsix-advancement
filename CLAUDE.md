@@ -136,6 +136,8 @@ Do not propose these again unless Mårten brings them up.
   (ship components, a skill chosen in the roll dialog). It depends on the system's HTML.
 - An "Apply +1 skill level" button for the player, and a checkbox in the dialog for it. Replaced by raising at once or
   the GM's approval (setting `trainingNeedsGmApproval`).
+- Giving the mark back when the GM declines a training roll. The mark is used up by the roll whatever the outcome.
+- Marks and the Train button on the NPC sheet. It lists skills in another way, and is not needed.
 
 ## Releasing
 
