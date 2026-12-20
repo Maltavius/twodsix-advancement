@@ -1,0 +1,14 @@
+{
+  "TWODSIX_ADVANCEMENT": {
+    "SETTINGS": {
+      "AUTO_MARK": {
+        "NAME": "Mark skills on critical rolls",
+        "HINT": "A critical success or failure (Effect ±6 or a natural 2 or 12) marks the skill that was used, if it is trained and not already marked. The limit follows the system's setting for critical Effect."
+      },
+      "APPROVAL": {
+        "NAME": "Training needs the GM's approval",
+        "HINT": "A successful training roll waits for the GM to approve it before the skill is raised. Off: the skill is raised at once. Rolls made by the GM are always raised at once."
+      }
+    }
+  }
+}

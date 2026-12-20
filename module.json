@@ -1,0 +1,46 @@
+{
+  "id": "twodsix-advancement",
+  "title": "Twodsix Advancement",
+  "description": "Skill advancement in Dragonbane style for the Twodsix system: a critical roll (Effect ±6 or a natural 2/12) marks the skill, and a training roll raises it one level. The mark gives DM +1 on the training roll and a week shorter study time. Marks and a Train button on every skill row of the traveller sheet, with the system's own sheet and with Twodsix Ledger. Swedish and English.",
+  "version": "0.1.0",
+  "url": "https://github.com/Maltavius/twodsix-advancement",
+  "manifest": "https://raw.githubusercontent.com/Maltavius/twodsix-advancement/main/module.json",
+  "download": "https://github.com/Maltavius/twodsix-advancement/releases/download/advancement-v0.1.0/twodsix-advancement.zip",
+  "bugs": "https://github.com/Maltavius/twodsix-advancement/issues",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Maltavius"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "twodsix",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.7.0",
+          "verified": "7.7.2"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "sv",
+      "name": "Svenska",
+      "path": "lang/sv.json"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "TWODSIX_ADVANCEMENT": {
+    "SETTINGS": {
+      "AUTO_MARK": {
+        "NAME": "Markera skills vid kritiska slag",
+        "HINT": "Ett kritiskt lyckat eller misslyckat slag (Effect ±6 eller en naturlig 2 eller 12) markerar den skill som användes, om den är tränad och inte redan markerad. Gränsen följer systemets inställning för kritisk Effect."
+      },
+      "APPROVAL": {
+        "NAME": "Träning kräver GM:s godkännande",
+        "HINT": "Ett lyckat träningsslag väntar på att GM godkänner det innan skillen höjs. Av: skillen höjs direkt. Slag som GM gör höjs alltid direkt."
+      }
+    }
+  }
+}
