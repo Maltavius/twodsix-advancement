@@ -9,6 +9,14 @@
         "NAME": "Träning kräver GM:s godkännande",
         "HINT": "Ett lyckat träningsslag väntar på att GM godkänner det innan skillen höjs. Av: skillen höjs direkt. Slag som GM gör höjs alltid direkt."
       }
+    },
+    "MARK_CARD": {
+      "TITLE": "Markering: {skill}",
+      "CRIT_SUCCESS": "Kritiskt lyckat (Effect {effect})",
+      "CRIT_FAIL": "Kritiskt misslyckat (Effect {effect})",
+      "UNDO": "Ångra",
+      "UNDO_TOOLTIP": "Ta bort markeringen",
+      "REMOVED": "Markeringen är borttagen"
     }
   }
 }

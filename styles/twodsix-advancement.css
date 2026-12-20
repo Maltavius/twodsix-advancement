@@ -1,0 +1,97 @@
+/* ============================================================================
+   Twodsix Advancement. Every class has the prefix ta- and the rules apply only to the module's own elements. Colours
+   are mixed with the text colour (currentColor), as in Twodsix Ledger, so they work with every sheet theme.
+   ============================================================================ */
+
+.ta-card {
+  --ta-active: #2b6cb0;
+  --ta-ok-base: var(--s2d6-crit-success, #2f7822);
+  --ta-warn-base: #b7791f;
+  --ta-fail-base: var(--s2d6-crit-fail, #aa0200);
+  --ta-ok: color-mix(in srgb, var(--ta-ok-base) 70%, currentColor);
+  --ta-warn: color-mix(in srgb, var(--ta-warn-base) 80%, currentColor);
+  --ta-fail: color-mix(in srgb, var(--ta-fail-base) 70%, currentColor);
+  --ta-line: color-mix(in srgb, currentColor 30%, transparent);
+  --ta-muted: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+/* ---------------------------------------------------------------- chat cards */
+
+.ta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ta-card .ta-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.ta-card .ta-card-title > i {
+  color: var(--ta-active);
+}
+
+.ta-card .ta-card-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ta-card .ta-pill {
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 1em;
+  font-size: 0.85em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.ta-card .ta-pill.ta-success {
+  color: var(--ta-ok);
+  background: color-mix(in srgb, var(--ta-ok-base) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ta-ok-base) 45%, transparent);
+}
+
+.ta-card .ta-pill.ta-failure {
+  color: var(--ta-fail);
+  background: color-mix(in srgb, var(--ta-fail-base) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ta-fail-base) 45%, transparent);
+}
+
+.ta-card .ta-muted {
+  color: var(--ta-muted);
+  font-size: 0.85em;
+}
+
+/* Small buttons: 1px border in currentColor 30 %, pill shape. Foundry's own button rules are reset where they matter. */
+.ta-card .ta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--ta-line);
+  border-radius: 1em;
+  background: none;
+  color: inherit;
+  font-size: 0.85em;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.ta-card .ta-button:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.ta-card .ta-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

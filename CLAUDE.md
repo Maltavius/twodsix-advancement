@@ -40,16 +40,24 @@ Mårten (GitHub: Maltavius) runs the game and tests in his own Foundry.
 module.json          manifest (version, download URL, compatibility)
 scripts/main.js      hooks
 scripts/settings.js  world settings autoMarkCriticals and trainingNeedsGmApproval
-scripts/marks.js     pure logic: skill key, which roll marks which skill
+scripts/marks.js     pure logic: skill key, which roll marks which skill, what the mark card shows
 scripts/training.js  pure logic: target level, difficulty, study time, outcome, card states
+scripts/store.js     the only file that reads and writes actors and items (marks, resolving a roll's skill)
+scripts/autoMark.js  createChatMessage (active GM only): marks the skill and posts the mark card
+scripts/chatCards.js renderChatMessageHTML: draws the cards from their flags; updateActor: redraws them
+styles/twodsix-advancement.css   classes with the prefix ta-
 lang/en.json, sv.json   every visible text, under TWODSIX_ADVANCEMENT; both files must have the same keys
 tests/               vitest, one file per script that has logic, plus i18n.test.js
 dev/                 advancement-switch.sh, RELEASING.md
 ```
 
-Planned next (not written yet): `store.js` (the only file that reads and writes actors and items), `autoMark.js`
-(createChatMessage), `chatCards.js` (card buttons), `sheetRows.js` (the sheet's skill rows), `trainDialog.js`
-(DialogV2), `templates/` and `styles/twodsix-advancement.css`.
+Planned next (not written yet): `sheetRows.js` (the sheet's skill rows), `trainDialog.js` (DialogV2) and the training
+card in `chatCards.js`.
+
+**Chat cards are drawn from their flags** (`flags.twodsix-advancement.card`) at every render, not from the stored
+content: every client sees them in its own language, and the buttons follow the current state (is the mark still there,
+is the viewer the GM or an owner). The stored content is a plain fallback for when the module is off. A player cannot
+update a message the GM created, so card state that players change lives on the actor (the mark), not on the message.
 
 Keep the pure logic free of Foundry globals so it can be unit tested in Node. Only `main.js`, `settings.js` and the
 planned Foundry files touch `game`, `actor`, `foundry` and `Hooks`.

@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   CRIT,
   decideAutoMark,
+  formatEffect,
   hasMark,
   isCritical,
   isUntrained,
+  markCardView,
   markedKeys,
   skillKey,
   skillSource
@@ -113,5 +115,42 @@ describe("decideAutoMark", () => {
     ["alreadyMarked", { marks: { GunCombatSlug: true } }]
   ])("gives no mark (%s)", (reason, change) => {
     expect(decideAutoMark({ ...base, ...change })).toEqual({ mark: false, reason });
+  });
+});
+
+describe("formatEffect", () => {
+  it("shows the sign as the system does", () => {
+    expect(formatEffect(6)).toBe("+6");
+    expect(formatEffect(-6)).toBe("-6");
+    expect(formatEffect(0)).toBe("+0");
+    expect(formatEffect(undefined)).toBe("+0");
+  });
+});
+
+describe("markCardView", () => {
+  const card = { skillName: "Gun Combat (Slug)", crit: CRIT.SUCCESS, effect: 6 };
+
+  it("shows Undo to the GM or an owner while the mark is there", () => {
+    expect(markCardView({ card, marked: true, canEdit: true })).toEqual({
+      skillName: "Gun Combat (Slug)",
+      critKey: "CRIT_SUCCESS",
+      critClass: "ta-success",
+      effect: "+6",
+      showUndo: true,
+      removed: false
+    });
+  });
+
+  it("hides Undo from other players", () => {
+    expect(markCardView({ card, marked: true, canEdit: false })).toMatchObject({ showUndo: false, removed: false });
+  });
+
+  it("says the mark is removed when it is gone", () => {
+    expect(markCardView({ card, marked: false, canEdit: true })).toMatchObject({ showUndo: false, removed: true });
+  });
+
+  it("shows a critical failure", () => {
+    expect(markCardView({ card: { ...card, crit: CRIT.FAIL, effect: -7 }, marked: true, canEdit: true }))
+      .toMatchObject({ critKey: "CRIT_FAIL", critClass: "ta-failure", effect: "-7" });
   });
 });

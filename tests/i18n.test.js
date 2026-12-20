@@ -45,12 +45,17 @@ describe("module translations", () => {
     for (const file of sourceFiles()) {
       const text = readFileSync(file, "utf8");
       for (const match of text.matchAll(/TWODSIX_ADVANCEMENT\.([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)/g)) {
-        if (typeof resolve(moduleKeys, match[1]) !== "string") {
+        // A prefix constant (for example TWODSIX_ADVANCEMENT.MARK_CARD) resolves to a group; that is fine too.
+        if (resolve(moduleKeys, match[1]) === undefined) {
           missing.push(`TWODSIX_ADVANCEMENT.${match[1]} (in ${file.pathname.split("/").pop()})`);
         }
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it.each(["TITLE", "CRIT_SUCCESS", "CRIT_FAIL", "UNDO", "UNDO_TOOLTIP", "REMOVED"])("has the mark card label %s", key => {
+    expect(resolve(moduleKeys, `MARK_CARD.${key}`)).toBeTypeOf("string");
   });
 });
 

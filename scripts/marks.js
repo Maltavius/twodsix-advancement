@@ -82,6 +82,39 @@ export function markedKeys(marks) {
 }
 
 /**
+ * An Effect with its sign, as the system shows it: +6, -6, +0.
+ * @param {number} effect
+ * @returns {string}
+ */
+export function formatEffect(effect) {
+  const value = Math.trunc(Number(effect) || 0);
+  return value < 0 ? `${value}` : `+${value}`;
+}
+
+/**
+ * What the mark card shows to one viewer. The card is drawn from its flags at every render, so each player sees it in
+ * their own language and with the current state of the mark.
+ *
+ * @param {object} input
+ * @param {{skillName: string, crit: number, effect: number}} input.card the card's flags
+ * @param {boolean} input.marked whether the character still has the mark
+ * @param {boolean} input.canEdit whether the viewer is the GM or an owner of the character
+ * @returns {{skillName: string, critKey: string, critClass: string, effect: string, showUndo: boolean, removed: boolean}}
+ *   critKey is the lang key under TWODSIX_ADVANCEMENT.MARK_CARD
+ */
+export function markCardView({ card, marked, canEdit }) {
+  const success = card.crit === CRIT.SUCCESS;
+  return {
+    skillName: card.skillName ?? "",
+    critKey: success ? "CRIT_SUCCESS" : "CRIT_FAIL",
+    critClass: success ? "ta-success" : "ta-failure",
+    effect: formatEffect(card.effect),
+    showUndo: Boolean(marked && canEdit),
+    removed: !marked
+  };
+}
+
+/**
  * Whether a roll should mark a skill.
  *
  * @param {object} input

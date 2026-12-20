@@ -5,8 +5,8 @@
 > This manual is kept up to date with every release. The release workflow refuses to publish a version whose number is
 > not on the line above, so update the text first and the number last. See `dev/RELEASING.md` for the checklist.
 
-> **In development.** Version 0.1.0 is not released yet. The rules and settings below are in place; the controls on the
-> sheet, the chat cards and the training dialog (sections 3 to 5) are being built. Remove this note at release.
+> **In development.** Version 0.1.0 is not released yet. The rules, the settings, automatic marks and the mark card are
+> in place; the controls on the sheet and the training dialog are being built. Remove this note at release.
 
 ## Contents
 
@@ -72,8 +72,12 @@ clicked, or the skill linked to the item.
 
 ### The mark card
 
-When a skill gets a mark, a small card in the chat says so. It has the same visibility as the roll: a whispered or blind
-roll gives a whispered card. The GM and the character's owners can press **Undo** on the card to take the mark away.
+When a skill gets a mark, a small card in the chat says so: the skill, and whether it was a critical success or failure
+with its Effect. It has the same visibility as the roll: a whispered or blind roll gives a whispered or blind card.
+
+The GM and the character's owners can press **Undo** on the card to take the mark away. When the mark is gone (undone,
+removed on the sheet or used by training), the card says **The mark is removed** instead. Each player sees the card in
+their own language.
 
 ### Marks on the sheet
 

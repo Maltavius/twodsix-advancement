@@ -9,6 +9,14 @@
         "NAME": "Training needs the GM's approval",
         "HINT": "A successful training roll waits for the GM to approve it before the skill is raised. Off: the skill is raised at once. Rolls made by the GM are always raised at once."
       }
+    },
+    "MARK_CARD": {
+      "TITLE": "Mark: {skill}",
+      "CRIT_SUCCESS": "Critical success (Effect {effect})",
+      "CRIT_FAIL": "Critical failure (Effect {effect})",
+      "UNDO": "Undo",
+      "UNDO_TOOLTIP": "Remove the mark",
+      "REMOVED": "The mark is removed"
     }
   }
 }
